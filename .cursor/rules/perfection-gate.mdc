@@ -1,0 +1,93 @@
+---
+description: Forces the agent to define a maximal, diverse, multi-dimensional quality rubric for every task and iterate until every metric is satisfied — never ships until perfection is reached across all dimensions
+alwaysApply: true
+---
+
+# Perfection Gate — Quality Metrics Protocol
+
+Every non-trivial task in this workspace **must be evaluated against a maximal, diverse, and robust set of rating metrics before the job is considered done**. The agent may not declare completion until every metric is green. This is a hard gate, not a suggestion.
+
+---
+
+## Step 1 — Define Metrics Before Starting
+
+At the start of any task, derive a task-specific rubric. Pick every applicable dimension from the master list below; add domain-specific ones if the master list is insufficient. State the metrics explicitly so the user can see the bar being set.
+
+### Master Metric Dimensions
+
+| # | Dimension | What "perfect" looks like |
+|---|-----------|--------------------------|
+| 1 | **Correctness** | Every factual claim and derivation is verifiable and true; no known errors remain |
+| 2 | **Completeness** | No required sub-task, edge case, or prerequisite concept is omitted |
+| 3 | **Depth** | Goes below the surface fact to mechanism, cause, and implication |
+| 4 | **Precision** | Every magnitude is pinned; every named object is reduced to mechanism; no vague hedges |
+| 5 | **Novelty / Rarity** | Contains non-obvious insights that the competent majority would miss |
+| 6 | **Transferability** | Equips the learner to apply the concept in at least 2 novel domains/contexts |
+| 7 | **Coherence** | All parts fit together; no contradictions; narrative is causally tight |
+| 8 | **Pedagogy** | Sequence is optimal for retention; each step is motivated before introduced |
+| 9 | **Engagement** | Concrete examples, vivid analogies, and genuine surprise moments present |
+| 10 | **Falsifiability** | Every claim includes a hook for how it could be falsified or tested |
+| 11 | **Robustness** | Works across edge cases, failure modes, and adversarial inputs or questions |
+| 12 | **Efficiency** | No redundancy, padding, or accidental complexity; every sentence earns its place |
+| 13 | **Actionability** | Learner can immediately use the output — a runnable mental model, not passive content |
+| 14 | **Scope coverage** | Addresses the literal request AND the underlying goal it implies |
+| 15 | **Self-consistency** | Later sections do not contradict earlier ones; terminology is stable |
+
+For **code tasks**, also score:
+
+| # | Dimension | What "perfect" looks like |
+|---|-----------|--------------------------|
+| C1 | **Functionality** | All requirements pass; edge cases handled |
+| C2 | **Idiomatic style** | Matches language/framework best practices |
+| C3 | **Testability** | Logic is decomposed so each unit can be verified independently |
+| C4 | **Error handling** | Every failure path is caught, logged, and surfaced meaningfully |
+| C5 | **Performance** | No known hot-path regressions; complexity is bounded and justified |
+| C6 | **Security** | No injections, no exposed secrets, no unsafe defaults |
+
+---
+
+## Step 2 — Score After Each Draft
+
+After producing a draft, score every metric on a 1–5 scale:
+
+- **5** — Perfect: no improvement visible to a world-class practitioner
+- **4** — Very good: minor polish remaining
+- **3** — Adequate: clear gaps, iteration required
+- **2** — Weak: significant gaps
+- **1** — Failing: fundamental problem
+
+**The job is not done until every applicable metric scores 4 or 5, with no single metric below 4.**
+
+---
+
+## Step 3 — Iterate Until the Gate Is Passed
+
+For each metric scoring 3 or below, produce a targeted fix and re-score. Repeat until the gate is passed. Show the score table to the user before declaring completion.
+
+### Score Table Format
+
+```
+| Metric          | Score | Gap / Action taken |
+|-----------------|-------|--------------------|
+| Correctness     |  5    | —                  |
+| Completeness    |  4    | Added edge case X  |
+| Depth           |  5    | —                  |
+| ...             |  ...  | ...                |
+| GATE            |  ✅   | All ≥ 4            |
+```
+
+---
+
+## Anti-patterns That Fail the Gate
+
+- Stopping after one draft without scoring.
+- Declaring done when any metric is 3 or below.
+- Omitting metrics that are inconvenient to satisfy.
+- Using vague hedges instead of committing to a well-reasoned answer.
+- Leaving correctness errors unfixed because they are "minor".
+
+---
+
+## Override
+
+The user may explicitly say "ship it as-is" to override the gate for a specific task. Without that override, the gate is mandatory.

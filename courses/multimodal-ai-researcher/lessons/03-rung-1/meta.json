@@ -1,0 +1,23 @@
+{
+  "id": "03-rung-1",
+  "title": "Lesson 03 — The Training Loop as a State Machine: Reproducibility, Debugging, and the OOM War",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T15:33:00.000Z",
+  "completedAt": "2026-06-08T15:40:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5"
+  },
+  "tags": [
+    "foundations",
+    "pytorch",
+    "training-loops",
+    "reproducibility",
+    "debugging",
+    "AMP",
+    "OOM",
+    "rung-1"
+  ],
+  "readingRatio": 0.6142651493505918,
+  "readingUpdatedAt": "2026-06-08T10:47:08.480Z"
+}

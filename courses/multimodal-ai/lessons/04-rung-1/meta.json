@@ -1,0 +1,34 @@
+{
+  "id": "04-rung-1",
+  "title": "Expectation: why your loss secretly outputs an average",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T23:13:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "probability",
+    "expectation",
+    "variance",
+    "mse",
+    "conditional-mean",
+    "loss-as-statistic",
+    "foundations"
+  ],
+  "status": "taught",
+  "updatedAt": "2026-06-08T23:29:00.000Z",
+  "promise": "Read a model output as a distribution, compute expectation and variance, prove the mean minimizes squared error by completing the square, and predict that an MSE-trained model returns the conditional mean E[Y|x] -- so on a bimodal target it produces a blur that is no valid answer; capacity cannot fix it because the loss, not the model, chose the average, and different losses recover median (L1) and mode (0-1).",
+  "loadBearingPrimitive": "E[(X-c)^2] = Var(X) + (c - E[X])^2 (derived by completing the square), so over all constants c the squared error is minimized exactly at c = E[X], with residual Var(X). By conditioning per input, the function minimizing E[(Y-f(X))^2] is f*(x)=E[Y|x], the conditional mean -- so an MSE-trained network at its global optimum outputs the average of all valid answers, which lands in a never-occurring gap when the target is multimodal. The choice of loss is a choice of which statistic (mean/median/mode) is recovered; the variance decomposition is the Pythagorean theorem (mean = orthogonal projection onto constants).",
+  "runningExample": "A 3-class output p=(0.2,0.5,0.3) over {0,1,2} gives E[class]=1.1 (no class 1.1); a regression target Y|x equally likely 2 or 8 gives E[Y|x]=5, Var=9, std=3 -- a value never observed, the blurry MSE prediction that no capacity or training fixes. Threaded into a three-mode {0,5,10} steering-angle transfer challenge and the video next-frame blur (Mathieu, Couprie & LeCun 2016).",
+  "estimatedMinutes": 50,
+  "exitCheck": "Given p=(0.2,0.5,0.3) compute E and Var; prove E[(X-c)^2] is minimized at c=E[X] by completing the square; state in one sentence why an MSE-trained model predicts a blur when the true answer is one of two very different values.",
+  "readingRatio": 0.9999913839389366,
+  "readingUpdatedAt": "2026-06-08T18:36:59.493Z"
+}

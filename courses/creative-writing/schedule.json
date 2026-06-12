@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "id": "demo-cw-0001",
+      "lessonId": "01-rung-1",
+      "type": "explain",
+      "front": "Lesson 1's load-bearing idea: where does the emotion in a sentence actually live, and what does the writer's job become as a result?",
+      "back": "Emotion is **inferred by the reader, never transmitted by the writer** — the reader is the engine. The writer's job is not to state feeling but to supply the charged concrete particulars from which the reader generates the feeling themselves.",
+      "interval": 7,
+      "due": "2026-06-18T19:53:08.582Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    },
+    {
+      "id": "demo-cw-0002",
+      "lessonId": "01-rung-1",
+      "type": "free-recall",
+      "front": "Why does naming an emotion outright (\"she was sad\") usually weaken a sentence, given how readers process emotion?",
+      "back": "Because naming the emotion does the inference for the reader and shuts the engine off — there is nothing left for them to generate. Concrete, charged detail makes the reader feel it themselves, which is more vivid and credible than being told what to feel.",
+      "interval": 7,
+      "due": "2026-06-18T19:53:14.221Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    }
+  ]
+}

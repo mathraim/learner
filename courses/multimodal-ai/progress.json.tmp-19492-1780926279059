@@ -1,0 +1,25 @@
+{
+  "autoAdvance": false,
+  "completedSteps": [
+    {
+      "stepId": "bootstrap-sources",
+      "at": "2026-06-08T13:43:43.655Z",
+      "runId": "91ba0475-c936-4d39-b580-dbf20942ac0f",
+      "skillId": "source-curator"
+    },
+    {
+      "stepId": "read-01-rung-1",
+      "at": "2026-06-08T13:44:37.105Z"
+    }
+  ],
+  "acknowledgedGates": [
+    "read-01-rung-1"
+  ],
+  "skipped": [
+    "diagnose-rung-1",
+    "verify-01-rung-1"
+  ],
+  "ranAt": {
+    "source-curator": "2026-06-08T13:43:43.655Z"
+  }
+}

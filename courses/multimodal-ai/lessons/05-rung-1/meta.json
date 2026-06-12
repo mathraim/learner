@@ -1,0 +1,29 @@
+{
+  "id": "05-rung-1",
+  "title": "Softmax and cross-entropy: beliefs from scores and the hidden gauge",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T23:13:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "softmax",
+    "cross-entropy",
+    "shift-invariance",
+    "log-likelihood",
+    "saturation",
+    "foundations"
+  ],
+  "promise": "Turn raw scores into a distribution, show softmax ignores any constant added to all logits (only differences matter), and explain that cross-entropy on a one-hot target is exactly the negative log-likelihood -- so minimizing loss means maximizing the probability the model assigns to the truth.",
+  "loadBearingPrimitive": "softmax(z + c*1) = softmax(z) because e^c cancels in numerator and denominator, so only logit differences matter (a redundant degree of freedom / gauge); and cross-entropy on a one-hot target collapses to -log(softmax(z)_true), the negative log-likelihood of the correct class. Cross-entropy is also the loss whose softmax gradient telescopes to p - y, while softmax+MSE saturates when confidently wrong (stated now, derived after Lesson 06).",
+  "runningExample": "Logits z=(2.0,1.0,0.1), true class 0: softmax approx (0.659,0.242,0.099), CE=-log(0.659)=0.417; shifting z by +5 gives identical p; confident-wrong z=(0.1,5,5) gives p_true approx 0.007 and CE approx 4.96.",
+  "estimatedMinutes": 55,
+  "exitCheck": "Compute softmax(1,0,0) and softmax(1001,1000,1000) and explain why they are equal; compute CE for the true class when q_true=0.5; state in one sentence why logit magnitude is not confidence and what subtract-the-max is for."
+}

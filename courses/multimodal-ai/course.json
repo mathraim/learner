@@ -1,0 +1,21 @@
+{
+  "slug": "multimodal-ai",
+  "title": "Multimodal AI — From Ground Up to Best-Paper Research",
+  "topic": "Multimodal AI (vision-language, video, audio): the mechanisms, the frontier systems, and the research methodology needed to produce best-paper-caliber work at NeurIPS/CVPR. Learner is starting a PhD in Cordelia Schmid's group (video understanding, vision-language, action/spatial reasoning).",
+  "additionalContext": "Starting a PhD in Cordelia Schmid's group. Goal: from the ground up to publishing a model/method that wins or contends for a best paper at NeurIPS or CVPR. Anchor upper rungs to that group's agenda: video understanding, vision-language models, action recognition, spatial/temporal reasoning, embodied/structured perception.",
+  "level": "L1",
+  "hoursPerWeek": 40,
+  "defaultModel": {
+    "id": "composer-2.5"
+  },
+  "createdAt": "2026-06-08T13:12:00.000Z",
+  "startedAt": "2026-06-08T13:12:00.000Z",
+  "currentRung": "Rung 1",
+  "currentLessonId": "01-rung-1",
+  "agentIds": {
+    "current": "agent-2957154b-7a76-43d9-9a10-8f0a3ec118e8",
+    "history": [
+      "agent-2957154b-7a76-43d9-9a10-8f0a3ec118e8"
+    ]
+  }
+}

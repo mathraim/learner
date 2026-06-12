@@ -1,0 +1,32 @@
+{
+  "id": "02-rung-1",
+  "title": "The dot product: similarity made arithmetic",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T13:12:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "dot-product",
+    "cosine-similarity",
+    "norm",
+    "cauchy-schwarz",
+    "foundations"
+  ],
+  "status": "taught",
+  "updatedAt": "2026-06-08T18:46:00.000Z",
+  "promise": "Compute a dot product, read it as alignment between two vectors, normalize it into cosine similarity in [-1,1], and explain why this one operation is the atom of search, recommendation, and (later) attention.",
+  "loadBearingPrimitive": "The dot product q^T k = sum_l q_l k_l = ||q|| ||k|| cos(theta) is alignment scaled by two lengths; similarity is the alignment alone (the cosine), recovered by dividing the lengths out and pinned to [-1,1] by Cauchy-Schwarz |q^T k| <= ||q|| ||k|| (equality iff parallel).",
+  "runningExample": "Three 2-D vectors a=[1,0], b=[0.6,0.8] (unit), c=[-1,0] with a.b=0.6, a.c=-1, a.a=1; plus a document-search toy (query [1,1] vs a short aligned doc [0.7,0.7] and a long off-axis doc [10,0.1]).",
+  "estimatedMinutes": 45,
+  "exitCheck": "Given q=[2,0] and k=[1,1], compute q^T k, both norms, and the cosine similarity; state in one sentence why two long vectors can have a large dot product but a small cosine similarity.",
+  "readingRatio": 1,
+  "readingUpdatedAt": "2026-06-08T13:40:19.153Z"
+}

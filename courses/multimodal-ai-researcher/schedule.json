@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "id": "demo-mmair-0001",
+      "lessonId": "01-rung-1",
+      "type": "explain",
+      "front": "A researcher cannot afford to keep linear algebra, probability, and engineering as three separate stories. What single primitive ties them together, expressed as a pipeline?",
+      "back": "A model is one pipeline that turns arrays into scores, scores into probabilities, probabilities into losses, losses into gradients, and gradients into new arrays. The same scalar logit is simultaneously a geometric comparison, a random variable, and a floating-point value from a training script.",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    },
+    {
+      "id": "demo-mmair-0002",
+      "lessonId": "01-rung-1",
+      "type": "free-recall",
+      "front": "Name the five stages of the array-to-gradient pipeline a model implements, in order.",
+      "back": "arrays → scores → probabilities → losses → gradients (→ new arrays). I.e. arrays become scores, scores become probabilities, probabilities become losses, losses become gradients, and gradients update the arrays.",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    }
+  ]
+}

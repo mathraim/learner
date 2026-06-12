@@ -1,0 +1,22 @@
+{
+  "slug": "multimodal-ai-researcher",
+  "title": "Multimodal AI researcher",
+  "topic": "Multimodal AI researcher, I am starting soon in Cordelia Schmid group as a phd student ",
+  "level": "L1",
+  "hoursPerWeek": 8,
+  "defaultModel": {
+    "id": "composer-2.5"
+  },
+  "createdAt": "2026-05-28T13:37:32.868Z",
+  "startedAt": "2026-05-28T13:37:32.868Z",
+  "currentRung": "Rung 1",
+  "currentLessonId": "01-rung-1",
+  "agentIds": {
+    "current": "agent-ceed4a24-1312-43f6-af2c-6b0835bb1be4",
+    "history": [
+      "agent-cc49f224-5796-4157-a80f-ad43e0fb45dd",
+      "agent-c627dcf8-75be-41fd-a671-44d00f9ee215",
+      "agent-ceed4a24-1312-43f6-af2c-6b0835bb1be4"
+    ]
+  }
+}

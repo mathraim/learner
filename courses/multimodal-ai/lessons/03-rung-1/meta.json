@@ -1,0 +1,34 @@
+{
+  "id": "03-rung-1",
+  "title": "From linear maps to a neuron: why you need a nonlinearity",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T13:12:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "linear-maps",
+    "affine",
+    "relu",
+    "nonlinearity",
+    "xor",
+    "piecewise-linear",
+    "foundations"
+  ],
+  "status": "taught",
+  "updatedAt": "2026-06-08T22:52:00.000Z",
+  "promise": "Read Wx+b as a stack of feature-detector dot products, prove that composing two affine layers with nothing between them collapses to a single affine layer, and state precisely what a nonlinearity (ReLU) buys: not curves but creases that fold flat space into many linear regions.",
+  "loadBearingPrimitive": "An affine map x -> Wx+b is linear-plus-shift, and the affine family is closed under composition: W2(W1 x + b1) + b2 = (W2 W1) x + (W2 b1 + b2), one affine map. So a deep stack of affine layers represents exactly the same function class as one layer; the only way to gain power is to insert a nonlinearity (ReLU(z)=max(0,z)) that breaks the closure. A ReLU net is continuous piecewise-linear (zero curvature almost everywhere); its expressive resource is the number of linear regions, which grows multiplicatively with depth.",
+  "runningExample": "A tiny MNIST net: W1 of shape (16,784), W2 of shape (10,16); one hidden activation h3 = ReLU(w_{1,3}^T x + b_{1,3}); without ReLU, W2 W1 is just some (10,784) matrix. Plus the 4-point XOR set and the tent y(s)=ReLU(s)-2 ReLU(s-1) on s=x1+x2 that solves XOR and refutes the lossy-ReLU misconception.",
+  "estimatedMinutes": 50,
+  "exitCheck": "Given W1 in R^{4x2} and W2 in R^{1x4} with no activation between them, show the network computes an affine function of the 2-D input, and explain in one sentence why inserting ReLU after W1 changes that. Separately, state why a single linear classifier cannot solve XOR (the four sign inequalities are mutually inconsistent).",
+  "readingRatio": 1,
+  "readingUpdatedAt": "2026-06-08T13:53:32.230Z"
+}

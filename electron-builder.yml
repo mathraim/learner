@@ -1,0 +1,30 @@
+appId: app.learner.cursor-native
+productName: Cursor Native Learner
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.education
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  category: Education
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true

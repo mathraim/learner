@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "diagnostic",
+  "course": "creative-writing",
+  "rung": "Rung 1",
+  "rungSlug": "rung-1",
+  "mode": "thorough",
+  "createdAt": "2026-06-11T00:00:00Z",
+  "status": "awaiting-answers",
+  "priorLevel": "L1",
+  "pillars": [
+    {
+      "id": "A",
+      "name": "Emotion as reader inference",
+      "capability": "Feeling is manufactured by the reader from concrete evidence; naming the emotion forecloses inference.",
+      "exitCriterion": "EC1"
+    },
+    {
+      "id": "B",
+      "name": "The telling detail (selection)",
+      "capability": "Vividness comes from selecting one load-bearing detail, not accumulating many; particularity unlocks projection.",
+      "exitCriterion": "EC2"
+    },
+    {
+      "id": "C",
+      "name": "The ladder of abstraction",
+      "capability": "Every word sits on a concrete↔abstract scale; abstractions are claims, concretes are evidence; match the rung to the job.",
+      "exitCriterion": "EC3"
+    }
+  ],
+  "exitBar": [
+    {
+      "id": "EC1",
+      "text": "Take a paragraph that names emotions and abstractions and rewrite it so the same emotion arises with the abstraction-word deleted, then explain the inference you engineered.",
+      "pillar": "A"
+    },
+    {
+      "id": "EC2",
+      "text": "Given a cluttered descriptive paragraph, cut it to the one load-bearing detail and justify the cut.",
+      "pillar": "B"
+    },
+    {
+      "id": "EC3",
+      "text": "Rate any sentence on the abstraction ladder and move it down a rung on demand.",
+      "pillar": "C"
+    }
+  ],
+  "probes": [
+    {
+      "id": "P1",
+      "type": "predict-the-output",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "Two versions of the same beat — a man is told his factory job is gone after $30$ years:\n\n**(a)** *\"Marcus was crushed by despair when the foreman handed him the letter.\"*\n\n**(b)** *\"The foreman said the last shift was Friday. Marcus walked to his locker, opened it, and stood there with the door hanging open until the lights went out.\"*\n\nPredict which version makes a reader **feel** more. Describe what the reader's mind does differently in each case — the causal chain from words on the page to feeling (or no feeling).",
+      "response": {
+        "answer": "The answer is that (b) make reader feels more. ",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P2",
+      "type": "failure-mode",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "A beginner wants the reader to feel a character's panic during a house fire. They write:\n\n> *\"She was consumed by an all-consuming, paralyzing, soul-shattering panic — gripped by terror so absolute it devoured her entire being.\"*\n\nPredict the effect on the reader as this naming intensifies. Name what (if anything) is going wrong, mechanically.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P3",
+      "type": "inversion",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "A line many readers find moving — and it names no emotion:\n\n> *\"Every March he still sent her a birthday card, though she had been dead eleven years.\"*\n\nWork backwards: what was the writer's job here, and what did they deliberately **not** do that a weaker writer would have?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P4",
+      "type": "teach-back",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "Explain to a friend who has never studied writing **why** a sentence that *names* a feeling (\"he was heartbroken\") often produces less feeling in the reader than one that doesn't (\"he kept her side of the closet exactly as she'd left it\"). Do not stop at \"show, don't tell\" — explain the **mechanism**.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P5",
+      "type": "adversarial-trick",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "A workshop peer argues: *\"If you never tell the reader what your character feels, the story will feel cold and distant — readers need access to inner life or they won't care.\"*\n\nWhat's right about this objection, what's wrong about it, and **when** does the danger they describe actually occur?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P6",
+      "type": "transfer",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "A prosecutor who opens with *\"the defendant is guilty, guilty, guilty\"* persuades no jury. One who lays out fingerprints, timelines, and testimony — and says almost nothing about guilt — often wins.\n\nMap this onto fiction's emotion problem: what corresponds to the bald assertion, to the exhibits, to the jury, and to the earned verdict?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P7",
+      "type": "predict-the-output",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "Same scene, two closings after a breakup:\n\n**(a)** *\"She stared at his empty toothbrush in the cup. In that moment she understood, with crushing finality, that she would never stop missing him.\"*\n\n**(b)** *\"She stared at his empty toothbrush in the cup. She left it there.\"*\n\nPredict which closing hits a reader harder, and why — name what the reader must do in each case.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P8",
+      "type": "predict-the-output",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "A father's workshop after he has moved into assisted living:\n\n**(a)** *\"Sawdust on the floor, a pegboard of tools, a radio with a broken dial, the smell of oil, a calendar from $2019$, a workbench scarred with cuts, a coffee can of bent nails, and — on the bench — his pocket watch, stopped at $4:17$.\"*\n\n**(b)** *\"On the workbench, his pocket watch, stopped at $4:17$.\"*\n\nPredict which version is more vivid to a reader, and explain why one detail can outperform eight.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P9",
+      "type": "failure-mode",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "A writer's chase scene feels \"thin.\" They revise by adding every sensory detail they can — engine noise, tire rubber, sweat, streetlight color, wind temperature, dashboard texture, adrenaline taste, sirens, asphalt smell.\n\nPredict what happens to the scene as detail keeps accumulating, and name the mechanism.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P10",
+      "type": "failure-mode",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "In a scene where a marriage is ending, the writer adds: *\"The curtains were blue.\"* It is concrete, true, and visual.\n\nPredict its effect on the paragraph and state the criterion it fails (if any). Is \"concrete and true\" enough to earn a detail its place?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P11",
+      "type": "inversion",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "A story gives you exactly one image at a front door:\n\n> *\"Her son's backpack was still on the hook by the door, one strap torn, three weeks after he'd left for college and stopped calling.\"*\n\nReverse-engineer it: what does this single detail let a reader infer about the mother, the son, and the relationship? Why does it work better than a paragraph explaining the same things?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P12",
+      "type": "transfer",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "A documentary filmmaker shoots a protest: the amateur keeps the whole crowd in frame; the master frames one old woman's hands gripping a single photograph above her head.\n\nMap this to the telling-detail principle: what corresponds to cutting clutter, to the one kept detail, and to the empty space around it?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P13",
+      "type": "adversarial-trick",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "A writer says: *\"I'll describe the childhood home as 'a cozy suburban house' so any reader can picture their own — if I say 'the chipped green porch swing that only swung halfway before the chain caught,' only people with that exact swing will relate.\"*\n\nEvaluate this reasoning. Where does the intuition come from, and where (if anywhere) does it fail?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P14",
+      "type": "teach-back",
+      "pillar": "B",
+      "exitCriterion": "EC2",
+      "prompt": "Teach the difference between a detail that is merely **concrete** and one that is **load-bearing**. Then construct your own one-sentence example of each and say why each falls in its bucket.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P15",
+      "type": "predict-the-output",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "Rank these three for emotional impact on a reader, strongest first, and predict **why** the order comes out that way:\n\n- **(a)** *\"He was a remarkably honest man.\"*\n- **(b)** *\"He always told people the truth, even when it cost him.\"*\n- **(c)** *\"When the auditor asked who had altered the ledger, he said, 'I did,' before anyone else could speak.\"*",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P16",
+      "type": "failure-mode",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "A novelist wants readers to grasp that the protagonist is *generous*. The narrator calls her generous; other characters comment on her generosity; she reflects on her commitment to generosity.\n\nPredict what happens to the reader's actual sense of her generosity as this repeats, and name the mechanism.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P17",
+      "type": "inversion",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "Start from the concrete line:\n\n> *\"She slipped her last $20$ into the tip jar when the barista wasn't looking and left before it was noticed.\"*\n\nClimb **up** the ladder in $3$–$4$ increasingly abstract restatements, ending at a single abstract one-word version. At each step up, name precisely what is lost.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P18",
+      "type": "inversion",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "Take the flat sentence *\"She was profoundly ashamed of what she'd done.\"*\n\nIdentify the single highest-rung word carrying the most weight, say which direction it must move on the concrete↔abstract scale, and rewrite the sentence one or two rungs lower — without using *\"ashamed,\"* *\"embarrassed,\"* or any synonym.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P19",
+      "type": "transfer",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "A scientist will not accept *\"the experiment succeeded\"* in a paper — they demand the raw data, methods, and measurements, and let peers draw the conclusion.\n\nMap this exactly onto prose: what is the abstract claim, what are the data entries, who plays the peer reviewer, and why is *asserting* the verdict weaker than *supplying* the entries?",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P20",
+      "type": "adversarial-trick",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "A learner concludes: *\"Abstract words are always bad. Every sentence should be pure sensory concrete — the more concrete, the better, always.\"*\n\nWhat's wrong with this conclusion? Give a specific sentence-type where a **high**-rung sentence is the correct choice, and say what its job is.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P21",
+      "type": "teach-back",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "Teach an aspiring writer why the word **\"kindness\"** is one of the *hardest* words to put into a novel that is about kindness. Frame the answer in ladder-of-abstraction terms — claim vs. evidence — and connect it to why stating the theme can weaken it.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P22",
+      "type": "teach-back",
+      "pillar": "C",
+      "exitCriterion": "EC3",
+      "prompt": "Teach the \"ladder of abstraction\" to someone who's never heard of it, using the concept **\"fear\"** climbed from a concrete sensory particular at the bottom to a pure abstraction at the top across at least four rungs.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P23",
+      "type": "failure-mode",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "A writer revises a flat paragraph by (i) **keeping** the sentence *\"She felt a wave of relief wash over her,\"* and (ii) adding three sentences of sensory description around it — the rain on the windshield, the wipers' rhythm, the diner neon, the coffee steam.\n\nPredict whether this fixes the flatness. Explain why or why not, naming which mechanisms are doing the damage and which fix would actually work.",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    },
+    {
+      "id": "P24",
+      "type": "capstone",
+      "pillar": "A",
+      "exitCriterion": "EC1",
+      "prompt": "**Capstone — two pillars forced together (A + C).**\n\nTake the sentence:\n\n> *\"He was overwhelmed by her quiet courage in the face of danger.\"*\n\nRewrite it as **$2$–$4$ sentences** so that a reader infers **both** (i) that *he is overwhelmed* and (ii) that *what she did was courageous* — with the words *\"overwhelmed,\"* *\"courage,\"* *\"courageous,\"* *\"brave,\"* and any other named emotion **all forbidden**.\n\nThen explicitly name:\n- **(a)** the abstraction-ladder descent you performed (which high-rung word did you delete, and what low-rung evidence replaced it?) — *Pillar C*\n- **(b)** the inference-engineering you did for *his* reaction (which behavior or detail tells the reader he is overwhelmed, without naming the feeling?) — *Pillar A*",
+      "response": {
+        "answer": "",
+        "mechanism": "",
+        "confidence": 0,
+        "why": ""
+      }
+    }
+  ],
+  "updatedAt": "2026-06-11T20:00:37.549Z"
+}

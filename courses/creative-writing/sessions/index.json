@@ -1,0 +1,58 @@
+{
+  "sessions": [
+    {
+      "id": "s-mq6jjs8r-r91ueo",
+      "skillId": "socratic-examiner",
+      "skillLabel": "Quiz me",
+      "title": "Use the socratic-examiner skill (read .cursor/skills/socratic-examiner/SKILL.md or the equivalent skill file and follow ",
+      "startedAt": "2026-06-09T11:13:03.675Z",
+      "endedAt": "2026-06-09T11:13:11.476Z",
+      "turnCount": 1
+    },
+    {
+      "id": "s-mq6jjlcj-kmrkpk",
+      "skillId": "socratic-examiner",
+      "skillLabel": "Quiz me",
+      "title": "Use the socratic-examiner skill (read .cursor/skills/socratic-examiner/SKILL.md or the equivalent skill file and follow ",
+      "startedAt": "2026-06-09T11:12:54.740Z",
+      "turnCount": 2,
+      "endedAt": "2026-06-09T11:18:27.268Z"
+    },
+    {
+      "id": "s-mq6jj83b-zqik0n",
+      "skillId": "socratic-examiner",
+      "skillLabel": "Quiz me",
+      "title": "Use the socratic-examiner skill (read .cursor/skills/socratic-examiner/SKILL.md or the equivalent skill file and follow ",
+      "startedAt": "2026-06-09T11:12:37.560Z",
+      "turnCount": 2,
+      "endedAt": "2026-06-09T11:18:27.297Z"
+    },
+    {
+      "id": "s-mq6i5w2e-5aakmq",
+      "skillId": "socratic-examiner",
+      "skillLabel": "Quiz me",
+      "title": "Use the socratic-examiner skill (read .cursor/skills/socratic-examiner/SKILL.md or the equivalent skill file and follow ",
+      "startedAt": "2026-06-09T10:34:15.830Z",
+      "endedAt": "2026-06-09T10:57:17.833Z",
+      "turnCount": 7
+    },
+    {
+      "id": "s-mq6fzvqu-fkj4gl",
+      "skillId": "socratic-examiner",
+      "skillLabel": "Quiz me",
+      "title": "Use the socratic-examiner skill (read .cursor/skills/socratic-examiner/SKILL.md or the equivalent skill file and follow ",
+      "startedAt": "2026-06-09T09:33:36.247Z",
+      "endedAt": "2026-06-09T10:33:58.193Z",
+      "turnCount": 3
+    },
+    {
+      "id": "s-mq6epi6b-zwkjl1",
+      "skillId": "knowledge-diagnostician",
+      "skillLabel": "Diagnose me on this rung",
+      "title": "Use the knowledge-diagnostician skill (read .cursor/skills/knowledge-diagnostician/SKILL.md or the equivalent skill file",
+      "startedAt": "2026-06-09T08:57:32.484Z",
+      "endedAt": "2026-06-09T09:30:38.510Z",
+      "turnCount": 2
+    }
+  ]
+}

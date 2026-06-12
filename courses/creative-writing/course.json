@@ -1,0 +1,20 @@
+{
+  "slug": "creative-writing",
+  "title": "Creative writing",
+  "topic": "Create a course on creative writing",
+  "additionalContext": "I am a complete beginner and I want to learn how to write creatively. I end goal is to write a powerful and intriguing novel about kindness. However I am a complete beginner in writing",
+  "level": "L1",
+  "hoursPerWeek": 8,
+  "defaultModel": {
+    "id": "claude-opus-4-7"
+  },
+  "createdAt": "2026-06-08T18:50:11.486Z",
+  "startedAt": "2026-06-08T18:50:11.486Z",
+  "currentRung": "Rung 1",
+  "agentIds": {
+    "current": "agent-73c7f440-fc60-4dbf-86a8-ccee6b060e9f",
+    "history": [
+      "agent-73c7f440-fc60-4dbf-86a8-ccee6b060e9f"
+    ]
+  }
+}

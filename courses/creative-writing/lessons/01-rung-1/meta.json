@@ -1,0 +1,42 @@
+{
+  "id": "01-rung-1",
+  "title": "The reader is the engine: emotion is inferred, never transmitted",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T00:00:00Z",
+  "taughtAt": "2026-06-09T00:00:00Z",
+  "status": "taught",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "claude-opus-4-7"
+  },
+  "tags": [
+    "show-dont-tell",
+    "emotion",
+    "inference",
+    "iceberg",
+    "sentence-craft"
+  ],
+  "primitive": "A named emotion is a claim the reader cannot feel; feeling is manufactured only when the reader infers the emotion from concrete evidence, so to make a reader feel X you delete the word X and supply what would make a real person infer X.",
+  "gems": [
+    {
+      "tier": "<=0.1%",
+      "claim": "Emotion in fiction is an inference the reader performs, not a signal the writer sends; naming the emotion forecloses the very process that produces feeling."
+    },
+    {
+      "tier": "<=1%",
+      "claim": "The inference is the reader's reward, so cutting the emotion-label raises impact and more labeling means less feeling (melodrama is emotion-naming turned up)."
+    }
+  ],
+  "runningExample": "A man's dead dog's water bowl (Tom)",
+  "citations": [
+    "Hemingway (1932), Death in the Afternoon — iceberg theory, 1/8 visible",
+    "Hemingway (1927), 'Hills Like White Elephants' — abortion/love never named",
+    "Graesser, Singer & Trabasso (1994), Psychological Review — readers generate inferences during comprehension (established)"
+  ],
+  "exitCheck": "Given 'She was furious at her sister,' delete 'furious' and write 2-3 sentences from which a reader infers fury, then state the inference engineered and why the original was flat.",
+  "nextLesson": "02-rung-1",
+  "readingRatio": 1,
+  "readingUpdatedAt": "2026-06-09T08:44:28.005Z",
+  "verifiedAt": "2026-06-11T20:41:29.072Z",
+  "verifier": "feynman-coach"
+}

@@ -1,0 +1,41 @@
+---
+description: UI design stack — load project skills before editing components, styles, or tokens
+globs: src/**/*.tsx, src/**/*.css, tailwind.config.ts, index.html
+alwaysApply: false
+---
+
+# UI work protocol
+
+Before creating or changing UI, **read and apply** the skills below. They use `disable-model-invocation`; this rule is what loads them.
+
+## Required reading (every UI change)
+
+1. `.cursor/skills/swiss-design-system/SKILL.md` — primary language: grotesque sans, 8px grid, restrained palette, borders over decoration
+2. `.cursor/skills/ui-typography/SKILL.md` — curly quotes, em/en dashes, hierarchy, tabular numbers in metrics
+3. `.cursor/skills/ui-polish-details/SKILL.md` — concentric radii, layered shadows, interruptible transitions, 44px hit targets
+
+## Read when relevant
+
+| Situation | Skill |
+|---|---|
+| New surface or visual identity | `.cursor/skills/frontend-design/SKILL.md` |
+| Landing page, hero, CTAs, copy | `.cursor/skills/yc-web-design-strategy/SKILL.md` |
+| “Make it look like Linear/Stripe/…” | `.cursor/skills/design-md-library/SKILL.md` |
+| A11y, forms, focus, motion audit | `.cursor/skills/web-design-guidelines/SKILL.md` |
+
+## Project constraints
+
+- **Quality bar:** Substantial changes must respect `docs/ui-rubric.md` — legible learning loop, human labels, phase/skill consistency, keyboard flow, honest async states
+- **Tokens:** Use semantic Tailwind classes (`bg-bg-*`, `text-text-*`, `border-border`, `accent`, `danger`) — not raw hex in components
+- **Theming:** Color tokens live in `src/styles/globals.css`; theme via `data-theme` on `<html>`, not one-off dark overrides
+- **Fonts:** `font-ui` (Inter) for chrome; `font-serif` for lesson reader prose only
+- **Reuse:** Extend `src/components/ui/*` (Button, Modal, SkillChip, Skeleton) before new one-off patterns
+- **Labels:** Never surface raw step ids, skill ids, or file paths — human phrases + SkillChip/phase patterns from `views.tsx`
+
+## Hard rejects for this app
+
+- AI-slop defaults: purple gradients, bento icon grids, fake KPI dashboards, decorative 3D shapes
+- `transition-all`, ad-hoc colors, heavy drop shadows where borders/opacity suffice
+- Blank spinners or empty panels with no next-step guidance
+- `outline-none` without a `focus-visible` ring replacement
+- Mouse-only flows on surfaces the rubric marks keyboard-driven (Today, run/advance/review)

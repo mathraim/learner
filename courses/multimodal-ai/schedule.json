@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "id": "demo-mmai-0001",
+      "lessonId": "01-rung-1",
+      "type": "explain",
+      "front": "What single mechanical fact defines a tensor, and what does that make every operation a neural network performs?",
+      "back": "A tensor is an $n$-dimensional array defined by its **shape** (a tuple of dimension sizes). Every operation a network performs is therefore a transformation of one shape into another — a model is a sequence of shape transformations, not a thing that \"understands images.\"",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    },
+    {
+      "id": "demo-mmai-0002",
+      "lessonId": "01-rung-1",
+      "type": "cloze",
+      "front": "In matrix multiply $(m,k)\\cdot(k,n)$, the matching inner dimension is {{c1::contracted}} (summed away) while the outer dimensions survive into the result.",
+      "back": "contracted",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    },
+    {
+      "id": "demo-mmai-0003",
+      "lessonId": "01-rung-1",
+      "type": "predict",
+      "front": "You multiply tensors of shape $(32, 784)$ and $(784, 10)$. What is the output shape, and why?",
+      "back": "$(32, 10)$. The inner numbers ($784$ and $784$) match and contract away; the outer numbers ($32$ and $10$) survive. Thirty-two images in, thirty-two rows of ten scores out.",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    },
+    {
+      "id": "demo-mmai-0004",
+      "lessonId": "01-rung-1",
+      "type": "free-recall",
+      "front": "What does the batch axis (axis 0) actually mean, and how do the items along it interact during the forward pass?",
+      "back": "The batch axis is just a stack of independent items processed in parallel. The model applies the same operations to each row independently and identically — the items do not blend, interact, or depend on one another. Image 7's fate does not depend on image 8.",
+      "interval": 1,
+      "due": "2026-06-08T00:00:00Z",
+      "lapses": 0,
+      "source": {
+        "kind": "lesson",
+        "lessonId": "01-rung-1",
+        "skillId": "spaced-repetition-scheduler",
+        "createdAt": "2026-06-09T00:00:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "hl-mq9y8lfx-ws1yi",
+    "color": "green",
+    "selector": {
+      "type": "text-quote",
+      "exact": "ery word anymore.\n\n\"Show, don't tell\" reduces to: replace the abstract emotion-noun with the specific sensory or behavioral evidence from which a reader would i",
+      "prefix": "ism, so none of them is a myst",
+      "suffix": "nfer that emotion. \"Show\" is n"
+    },
+    "createdAt": "2026-06-11T20:27:34.413Z"
+  },
+  {
+    "id": "hl-mq9yf2ls-ngdih",
+    "color": "green",
+    "selector": {
+      "type": "text-quote",
+      "exact": "t return its own verdict. What this shape reveals that the joke",
+      "prefix": "he reader is the jury that mus",
+      "suffix": " didn't: earned conviction. A "
+    },
+    "createdAt": "2026-06-11T20:32:36.592Z"
+  },
+  {
+    "id": "hl-mqa1igno-cjvce",
+    "color": "green",
+    "selector": {
+      "type": "text-quote",
+      "exact": "he last story that actually moved you — the one that put a lump in your throat or made you close the book and stare at the wall.",
+      "prefix": ", never transmitted\nThink of t",
+      "suffix": " Now do something uncomfortabl"
+    },
+    "createdAt": "2026-06-11T21:59:13.620Z"
+  }
+]

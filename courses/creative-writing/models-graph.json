@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    {
+      "id": "exhibit-instead-of-verdict",
+      "title": "Exhibit instead of verdict"
+    },
+    {
+      "id": "selection-forces-inference",
+      "title": "Selection forces inference (not accumulation)",
+      "position": {
+        "x": 252,
+        "y": 160.5
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "exhibit-instead-of-verdict",
+      "to": "selection-forces-inference",
+      "label": "refines exhibit quality for"
+    }
+  ]
+}

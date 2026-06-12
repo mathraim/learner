@@ -1,0 +1,22 @@
+{
+  "id": "02-rung-1",
+  "title": "Lesson 02 — Probability, Cross-Entropy, and the Experimental Contract",
+  "rung": "Rung 1",
+  "createdAt": "2026-05-29T13:20:00.000Z",
+  "completedAt": "2026-05-29T13:25:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5"
+  },
+  "tags": [
+    "foundations",
+    "probability",
+    "cross-entropy",
+    "KL-divergence",
+    "experimental-design",
+    "confidence-intervals",
+    "rung-1"
+  ],
+  "readingRatio": 0.738755437986419,
+  "readingUpdatedAt": "2026-06-08T13:07:33.464Z"
+}

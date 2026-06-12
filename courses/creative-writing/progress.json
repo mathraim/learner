@@ -1,0 +1,45 @@
+{
+  "autoAdvance": false,
+  "completedSteps": [
+    {
+      "stepId": "review-due",
+      "at": "2026-06-09T08:43:44.199Z"
+    },
+    {
+      "stepId": "diagnose-rung-1",
+      "at": "2026-06-09T09:04:50.971Z",
+      "runId": "a8af450e-37d7-4688-a5bb-9c791caba0db",
+      "skillId": "knowledge-diagnostician"
+    },
+    {
+      "stepId": "read-01-rung-1",
+      "at": "2026-06-09T09:33:23.799Z"
+    },
+    {
+      "stepId": "verify-01-rung-1",
+      "at": "2026-06-09T09:34:28.794Z",
+      "runId": "378210f2-7af8-4508-850a-4f395870a47f",
+      "skillId": "socratic-examiner"
+    },
+    {
+      "stepId": "verify-01-rung-1",
+      "at": "2026-06-09T11:13:11.475Z",
+      "skillId": "socratic-examiner"
+    }
+  ],
+  "acknowledgedGates": [
+    "review-due",
+    "read-01-rung-1"
+  ],
+  "skipped": [
+    "bootstrap-sources",
+    "verify-01-rung-1",
+    "ambient-frontier",
+    "cards-01-rung-1"
+  ],
+  "skipReasons": {},
+  "ranAt": {
+    "knowledge-diagnostician": "2026-06-09T09:04:50.971Z",
+    "socratic-examiner": "2026-06-09T11:13:11.475Z"
+  }
+}

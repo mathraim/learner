@@ -1,0 +1,30 @@
+{
+  "id": "06-rung-1",
+  "title": "The gradient: steepest descent is a choice of ruler",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T23:13:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "gradient",
+    "partial-derivative",
+    "cauchy-schwarz",
+    "steepest-descent",
+    "preconditioning",
+    "metric",
+    "foundations"
+  ],
+  "promise": "Compute partial derivatives and the gradient, prove via Cauchy-Schwarz that the gradient is the steepest-ascent direction, and explain that steepest is defined relative to a chosen ruler (inner product) -- so changing the metric gives a different descent direction, the idea behind preconditioning, Newton, and Adam.",
+  "loadBearingPrimitive": "Define grad f by the first-order expansion f(x+eps u) ~ f(x) + eps (grad f . u); the fastest-increase direction maximizes grad f . u over ||u||=1, which by Cauchy-Schwarz (Lesson 02) is u* = grad f / ||grad f||. But ||u||=1 is set by the chosen inner product, so the steepest direction is metric-dependent: under metric M it is -M^{-1} grad f (preconditioning = Newton with M=Hessian = natural gradient with M=Fisher = what Adam approximates).",
+  "runningExample": "Anisotropic bowl f(x,y)=x^2+10y^2 at (1,1): grad f=(2,20); Euclidean steepest descent along -(2,20) misses the minimum (0,0), while the metric M=diag(2,20) gives -M^{-1} grad f = -(1,1) pointing straight at it. 1-D check g(t)=(t-3)^2, g'(0)=-6.",
+  "estimatedMinutes": 60,
+  "exitCheck": "For f(x,y)=x^2+10y^2 compute grad f at (2,1), give the Euclidean steepest-descent direction, and explain in one sentence why it does not point at the minimum (0,0); state via Cauchy-Schwarz why grad f is the steepest-ascent direction and name one algorithm that changes the metric."
+}

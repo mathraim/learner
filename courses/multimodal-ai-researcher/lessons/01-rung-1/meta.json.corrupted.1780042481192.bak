@@ -1,0 +1,64 @@
+{
+  "id": "01-rung-1",
+  "course": "multimodal-ai-researcher",
+  "rung": 1,
+  "title": "The Tensor Trail",
+  "subtitle": "Linear algebra, probability, and PyTorch reproducibility for embeddings, attention, and optimization",
+  "status": "written",
+  "createdAt": "2026-05-29T13:07:00+05:00",
+  "updatedAt": "2026-05-29T13:07:00+05:00",
+  "skill": "ultimate-teacher",
+  "estimatedStudyHours": 4,
+  "prerequisites": [
+    "Basic Python syntax",
+    "Comfort reading simple algebraic notation",
+    "Rung 1 diagnostic attempted or available for calibration"
+  ],
+  "loadBearingPrimitive": "A model is a pipeline that turns arrays into scores, scores into probabilities, probabilities into losses, losses into gradients, and gradients into new arrays.",
+  "coreOutcomes": [
+    "Trace shapes and scales through linear layers and scaled dot-product attention",
+    "Derive cross-entropy on one-hot labels and the softmax-gradient identity",
+    "Use estimator variance and confidence intervals to reason about mini-batches and evaluation",
+    "Write and debug a minimal reproducible PyTorch training workflow"
+  ],
+  "operationalExitChecks": [
+    "Re-derive the linear layer index formula and attention score variance in under 10 minutes",
+    "Compute the cross-entropy gradient as q - p from logits on a blank page",
+    "Explain two leakage paths and one confidence interval for a held-out evaluation",
+    "Write train_one_epoch and evaluate from memory with AMP, eval mode, no_grad, clipping, checkpointing, and logging"
+  ],
+  "transferChallenge": "Run a tiny synthetic PyTorch classifier with raw dot-product logits versus normalized temperature-scaled embeddings, then compare logit sharpness, gradient stability, accuracy, and a binomial validation interval.",
+  "sourceLinks": [
+    {
+      "title": "Mathematics for Machine Learning",
+      "authors": "Deisenroth, Faisal, Ong",
+      "year": 2020,
+      "courseRank": 1,
+      "url": "https://mml-book.com/"
+    },
+    {
+      "title": "Deep Learning",
+      "authors": "Goodfellow, Bengio, Courville",
+      "year": 2016,
+      "courseRank": 2,
+      "url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani et al.",
+      "year": 2017,
+      "courseRank": 8,
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "title": "PyTorch Tutorials and Data Loading Documentation",
+      "authors": "PyTorch",
+      "courseRank": 3,
+      "url": "https://pytorch.org/tutorials/"
+    }
+  ],
+  "nextLesson": {
+    "id": "02-rung-1",
+    "title": "Probability and Experiments for Rung 1"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "autoAdvance": false,
+  "completedSteps": [
+    {
+      "stepId": "diagnose-rung-1",
+      "at": "2026-05-28T20:04:30.611Z",
+      "runId": "2adb9dc3-c58f-4e5a-bdb0-21feccd55eb1",
+      "skillId": "knowledge-diagnostician"
+    },
+    {
+      "stepId": "teach-rung-1-01",
+      "at": "2026-05-28T20:18:07.346Z",
+      "runId": "24dfe2f2-3bd7-4f38-b422-7d9ca4fea93f",
+      "skillId": "ultimate-teacher"
+    },
+    {
+      "stepId": "read-01-rung-1",
+      "at": "2026-05-29T07:17:41.515Z"
+    },
+    {
+      "stepId": "ambient-frontier",
+      "at": "2026-05-29T07:20:27.077Z",
+      "runId": "50b3c190-8bdb-4d8d-9794-c8470ccb839e",
+      "skillId": "frontier-scout"
+    },
+    {
+      "stepId": "teach-rung-1-02",
+      "at": "2026-05-29T08:25:48.562Z",
+      "runId": "140b7799-e8e0-46d0-88ad-00fa47091739",
+      "skillId": "ultimate-teacher"
+    },
+    {
+      "stepId": "read-02-rung-1",
+      "at": "2026-06-08T10:08:52.135Z"
+    }
+  ],
+  "acknowledgedGates": [
+    "read-01-rung-1",
+    "read-02-rung-1"
+  ],
+  "skipped": [
+    "verify-01-rung-1",
+    "verify-02-rung-1"
+  ],
+  "ranAt": {
+    "knowledge-diagnostician": "2026-05-28T20:04:30.611Z",
+    "ultimate-teacher": "2026-05-29T08:25:48.562Z",
+    "frontier-scout": "2026-05-29T07:20:27.077Z"
+  }
+}

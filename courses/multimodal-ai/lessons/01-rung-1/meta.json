@@ -1,0 +1,31 @@
+{
+  "id": "01-rung-1",
+  "title": "Tensors: the universal data structure",
+  "rung": "Rung 1",
+  "createdAt": "2026-06-08T13:12:00.000Z",
+  "skill": "ultimate-teacher",
+  "model": {
+    "id": "composer-2.5",
+    "params": [
+      {
+        "id": "thinking",
+        "value": "high"
+      }
+    ]
+  },
+  "tags": [
+    "tensors",
+    "shapes",
+    "matrix-multiply",
+    "foundations"
+  ],
+  "status": "taught",
+  "updatedAt": "2026-06-08T18:29:00.000Z",
+  "promise": "State the shape of any tensor at any point in a computation, predict the output shape of a matrix multiply, and explain why an image, a sentence, and a sound all become the same kind of object a model can consume.",
+  "loadBearingPrimitive": "A tensor is an n-dimensional array defined by its shape; every neural-network operation is a shape transformation, and matrix multiply (m,k)·(k,n)=(m,n) contracts the shared inner dimension k, forced by the entry definition C_ij = sum_l A_il B_lj.",
+  "runningExample": "A single MNIST digit: (28,28) -> (784,) -> (32,784) · (784,10) -> (32,10).",
+  "estimatedMinutes": 45,
+  "exitCheck": "Given (64,512) and (512,256), state the product shape and what happens if the second were (256,512); compute one entry of a 2x2 product by hand.",
+  "readingRatio": 0.9906475086615609,
+  "readingUpdatedAt": "2026-06-08T13:40:01.583Z"
+}
