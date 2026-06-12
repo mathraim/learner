@@ -39,7 +39,12 @@ export function RetentionSparkline({
     .map((p, i) => `${i === 0 ? "M" : "L"} ${toX(p.x).toFixed(1)} ${toY(p.y).toFixed(1)}`)
     .join(" ");
   const last = points[points.length - 1];
-  const color = last.y >= 0.85 ? "#48d597" : last.y >= 0.7 ? "#6c8cff" : "#f87a73";
+  const color =
+    last.y >= 0.85
+      ? "rgb(var(--c-success))"
+      : last.y >= 0.7
+        ? "rgb(var(--c-accent))"
+        : "rgb(var(--c-danger))";
   return (
     <svg
       width={width}

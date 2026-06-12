@@ -129,8 +129,10 @@ function HeaderBtn({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       title={title}
+      aria-label={title}
       aria-pressed={active}
       className={cn(
         "shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg",
@@ -168,6 +170,7 @@ function ColorSwatch({
       type="button"
       onClick={onClick}
       title={COLOR_LABELS[color]}
+      aria-label={`Highlight ${COLOR_LABELS[color].toLowerCase()}`}
       className={cn(
         `w-5 h-5 rounded hl-${color}`,
         "border transition-[transform,box-shadow] duration-100",
@@ -1029,13 +1032,14 @@ export function LessonReader({ slug, lessonId }: Props) {
 
         <div className="w-px h-5 bg-border shrink-0 mx-0.5" aria-hidden="true" />
 
-        <div className="flex items-center gap-0.5 shrink-0">
+        <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto pl-1">
           {/* Highlights count — opens notes panel */}
           {!editing && highlights.length > 0 && (
             <button
               onClick={() => { setShowSidebar(true); setSidebarTab("notes"); }}
               className="text-[11.5px] text-text-muted tabular px-1.5 h-8 rounded-lg hover:bg-bg-subtle hover:text-text-primary transition-[background-color,color] duration-100"
               title={`${highlights.length} annotation${highlights.length === 1 ? "" : "s"} — open notes panel (N)`}
+              aria-label={`Open ${highlights.length} annotation${highlights.length === 1 ? "" : "s"}`}
             >
               {highlights.length} hl
             </button>
@@ -1083,7 +1087,7 @@ export function LessonReader({ slug, lessonId }: Props) {
             <HeaderBtn
               onClick={() => setShowSidebar((v) => !v)}
               active={showSidebar}
-              title="Contents &amp; notes (T)"
+              title="Contents & notes (T)"
             >
               <List size={14} />
             </HeaderBtn>
@@ -1159,28 +1163,28 @@ export function LessonReader({ slug, lessonId }: Props) {
       {/* ── Edit mode ────────────────────────────────────────────────────────── */}
       {editing && (
         <div className="flex-1 min-h-0 flex flex-col">
-          <div className="shrink-0 flex items-center gap-0.5 px-3 py-1.5 border-b border-border-subtle bg-bg-surface/60">
-            <button className="edit-toolbar-btn font-bold" onClick={() => insertFormat("**", "**", "bold text")} title="Bold">B</button>
-            <button className="edit-toolbar-btn italic" onClick={() => insertFormat("*", "*", "italic text")} title="Italic">I</button>
+          <div className="shrink-0 flex items-center gap-0.5 overflow-x-auto px-3 py-1.5 border-b border-border-subtle bg-bg-surface/60">
+            <button className="edit-toolbar-btn font-bold" onClick={() => insertFormat("**", "**", "bold text")} title="Bold" aria-label="Bold">B</button>
+            <button className="edit-toolbar-btn italic" onClick={() => insertFormat("*", "*", "italic text")} title="Italic" aria-label="Italic">I</button>
             <div className="w-px h-4 bg-border mx-1" />
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("## ", "", "Heading")} title="H2">H2</button>
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("### ", "", "Heading")} title="H3">H3</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("## ", "", "Heading")} title="H2" aria-label="Heading 2">H2</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("### ", "", "Heading")} title="H3" aria-label="Heading 3">H3</button>
             <div className="w-px h-4 bg-border mx-1" />
-            <button className="edit-toolbar-btn font-mono" onClick={() => insertFormat("`", "`", "code")} title="Inline code">`</button>
-            <button className="edit-toolbar-btn font-mono" onClick={() => insertFormat("```\n", "\n```", "code block")} title="Code block">```</button>
+            <button className="edit-toolbar-btn font-mono" onClick={() => insertFormat("`", "`", "code")} title="Inline code" aria-label="Inline code">`</button>
+            <button className="edit-toolbar-btn font-mono" onClick={() => insertFormat("```\n", "\n```", "code block")} title="Code block" aria-label="Code block">```</button>
             <div className="w-px h-4 bg-border mx-1" />
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("> ", "", "quoted text")} title="Blockquote">❝</button>
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("$", "$", "math")} title="Inline math">$</button>
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("$$\n", "\n$$", "math block")} title="Display math">$$</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("> ", "", "quoted text")} title="Blockquote" aria-label="Blockquote">❝</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("$", "$", "math")} title="Inline math" aria-label="Inline math">$</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("$$\n", "\n$$", "math block")} title="Display math" aria-label="Display math">$$</button>
             <div className="w-px h-4 bg-border mx-1" />
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("- ", "", "item")} title="List item">–</button>
-            <button className="edit-toolbar-btn" onClick={() => insertFormat("[", "](url)", "link text")} title="Link">🔗</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("- ", "", "item")} title="List item" aria-label="List item">–</button>
+            <button className="edit-toolbar-btn" onClick={() => insertFormat("[", "](url)", "link text")} title="Link" aria-label="Link">🔗</button>
             <div className="flex-1" />
             <span className="text-[11px] text-text-muted tabular-nums select-none">{wordCount.toLocaleString()} words</span>
           </div>
 
-          <div className="flex-1 min-h-0 flex">
-            <div className="flex flex-col w-1/2 border-r border-border-subtle">
+          <div className="flex-1 min-h-0 flex flex-col md:flex-row">
+            <div className="flex min-h-[260px] w-full flex-col border-b border-border-subtle md:w-1/2 md:border-b-0 md:border-r">
               <div className="shrink-0 flex items-center gap-1.5 px-4 py-2 border-b border-border-subtle bg-bg-surface/50">
                 <Pencil size={11} className="text-accent" />
                 <span className="text-[12px] text-accent font-medium">Markdown source</span>
@@ -1191,11 +1195,11 @@ export function LessonReader({ slug, lessonId }: Props) {
                 value={draft}
                 onChange={(e) => onDraftChange(e.target.value)}
                 spellCheck={false}
-                className="flex-1 bg-bg-canvas p-5 font-mono text-[13px] leading-relaxed text-text-primary outline-none resize-none border-0"
+                className="min-h-[220px] flex-1 bg-bg-canvas p-5 font-mono text-[13px] leading-relaxed text-text-primary outline-none resize-none border-0"
                 placeholder={"# Lesson title\n\nWrite in Markdown. Math: $a^2 + b^2 = c^2$. Saves automatically."}
               />
             </div>
-            <div className="flex flex-col w-1/2">
+            <div className="flex min-h-[260px] w-full flex-col md:w-1/2">
               <div className="shrink-0 flex items-center gap-1.5 px-4 py-2 border-b border-border-subtle bg-bg-surface/50">
                 <Eye size={11} className="text-text-muted" />
                 <span className="text-[12px] text-text-muted">Preview</span>
@@ -1561,16 +1565,16 @@ const FindBar = React.forwardRef<HTMLInputElement, FindBarProps>(
           {noMatch ? "No matches" : hasResults ? `${index + 1} of ${count}` : ""}
         </span>
         <div className="flex items-center gap-0.5 shrink-0">
-          <button onClick={onPrev} disabled={!hasResults} title="Previous (Shift+Enter)"
+          <button onClick={onPrev} disabled={!hasResults} title="Previous (Shift+Enter)" aria-label="Previous match"
             className="inline-flex items-center justify-center w-7 h-7 rounded text-text-muted hover:text-text-primary hover:bg-bg-subtle disabled:opacity-30 transition-[background-color,color] duration-100">
             <ArrowUp size={12} />
           </button>
-          <button onClick={onNext} disabled={!hasResults} title="Next (Enter)"
+          <button onClick={onNext} disabled={!hasResults} title="Next (Enter)" aria-label="Next match"
             className="inline-flex items-center justify-center w-7 h-7 rounded text-text-muted hover:text-text-primary hover:bg-bg-subtle disabled:opacity-30 transition-[background-color,color] duration-100">
             <ArrowDown size={12} />
           </button>
         </div>
-        <button onClick={onClose} title="Close (Esc)"
+        <button onClick={onClose} title="Close (Esc)" aria-label="Close find bar"
           className="inline-flex items-center justify-center w-7 h-7 rounded text-text-muted hover:text-text-primary hover:bg-bg-subtle transition-[background-color,color] duration-100">
           <X size={12} />
         </button>
@@ -1673,6 +1677,7 @@ function LessonSidebar({
           onClick={onClose}
           className="inline-flex items-center justify-center w-7 h-7 rounded text-text-muted hover:text-text-primary hover:bg-bg-subtle transition-[background-color,color] duration-100 mr-1"
           title="Close sidebar"
+          aria-label="Close sidebar"
         >
           <X size={11} />
         </button>

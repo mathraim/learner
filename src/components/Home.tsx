@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, Folder, Plus, Search } from "lucide-react";
 import { useCourses } from "@/state/courses";
+import { useUI } from "@/state/ui";
 import { Button } from "./ui/Button";
 import { NewCourseModal } from "./NewCourseModal";
 import { formatRelative } from "@/lib/time";
@@ -11,6 +12,7 @@ interface Props {
 
 export function Home({ onOpen }: Props) {
   const { courses, refresh } = useCourses();
+  const models = useUI((s) => s.models);
   const [showNew, setShowNew] = useState(false);
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<"active" | "archived">("active");
@@ -55,6 +57,9 @@ export function Home({ onOpen }: Props) {
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
                 />
                 <input
+                  type="search"
+                  name="course-search"
+                  autoComplete="off"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search courses…"
@@ -142,6 +147,9 @@ export function Home({ onOpen }: Props) {
                 {filtered.map((c) => {
                   const progress =
                     c.lessonCount > 0 ? Math.round((c.verifiedCount / c.lessonCount) * 100) : 0;
+                  const modelLabel =
+                    models.find((m) => m.id === c.manifest.defaultModel.id)?.label ??
+                    "Default model";
                   return (
                     <button
                       key={c.manifest.slug}
@@ -192,7 +200,7 @@ export function Home({ onOpen }: Props) {
                           {formatRelative(c.lastActivity)}
                         </span>
                         <span className="max-w-[54%] truncate rounded-md border border-border-subtle bg-bg-subtle/70 px-2 py-1 font-mono text-[10.5px] text-text-secondary">
-                          {c.manifest.defaultModel.id}
+                          {modelLabel}
                         </span>
                       </div>
                     </button>

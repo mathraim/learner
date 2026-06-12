@@ -26,13 +26,17 @@ export function SelectionToolbar(props: Props) {
       className="selection-toolbar-enter fixed z-50 bg-bg-elevated border border-border rounded-md shadow-xl flex items-center gap-0.5 p-1 text-[12px]"
       style={{ left: props.x, top: props.y, transform: "translate(-50%, -100%)" }}
       onMouseDown={(e) => e.preventDefault()}
+      role="toolbar"
+      aria-label="Selection actions"
     >
       {HIGHLIGHT_COLORS.map((c) => (
         <button
           key={c}
+          type="button"
           title={`Highlight ${c}`}
+          aria-label={`Highlight ${c}`}
           onClick={() => props.onHighlight(c)}
-          className={`w-5 h-5 rounded hl-${c} border border-border-subtle hover:scale-110 transition-transform`}
+          className={`h-6 w-6 rounded hl-${c} border border-border-subtle hover:scale-110 transition-transform`}
         />
       ))}
       <div className="w-px h-4 bg-border mx-1" />
@@ -69,9 +73,11 @@ function ToolbarButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       title={title}
-      className="h-6 px-2 inline-flex items-center gap-1 rounded text-text-secondary hover:text-text-primary hover:bg-bg-subtle"
+      aria-label={title}
+      className="h-7 px-2 inline-flex items-center gap-1 rounded text-text-secondary hover:text-text-primary hover:bg-bg-subtle"
     >
       {children}
     </button>

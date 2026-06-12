@@ -29,7 +29,7 @@ body {
   --reader-line-height: 1.7;
   --reader-font-family: "Charter", "Source Serif Pro", ui-serif, Georgia, serif;
   --reader-bg: transparent;
-  --reader-fg: #e6e8eb;
+  --reader-fg: rgb(var(--c-text-primary));
 
   /* Semantic color tokens as RGB channel triplets. Default = dark Swiss graphite. */
   --c-bg-canvas: 9 11 14;
@@ -290,7 +290,7 @@ body {
 .prose-lesson li { margin: 0.3em 0; }
 
 .prose-compact {
-  color: #e6e8eb;
+  color: rgb(var(--c-text-primary));
   font-size: 14px;
   line-height: 1.55;
 }
@@ -298,13 +298,14 @@ body {
 .prose-compact code {
   font-family: "Berkeley Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
   font-size: 0.92em;
-  background: #1a1d23;
+  background: rgb(var(--c-bg-subtle));
+  color: rgb(var(--c-text-primary));
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
 .prose-compact pre {
-  background: #14161b;
-  border: 1px solid #262a31;
+  background: rgb(var(--c-bg-canvas));
+  border: 1px solid rgb(var(--c-border-subtle));
   border-radius: 5px;
   padding: 10px 12px;
   margin: 0.6em 0;
@@ -322,24 +323,20 @@ body {
 .prose-compact h1 { font-size: 1.2em; }
 .prose-compact h2 { font-size: 1.1em; }
 .prose-compact h3 { font-size: 1em; }
-.prose-compact a { color: #6c8cff; text-decoration: underline; text-underline-offset: 2px; }
+.prose-compact a { color: rgb(var(--c-accent)); text-decoration: underline; text-underline-offset: 2px; }
 .prose-compact blockquote {
-  border-left: 2px solid #6c8cff;
+  border-left: 2px solid rgb(var(--c-accent));
   padding-left: 0.8em;
-  color: #a5a9b3;
+  color: rgb(var(--c-text-secondary));
   margin: 0.6em 0;
 }
 .prose-compact .katex-display { margin: 0.6em 0; }
-
-/* Focus mode dims non-active blocks during reading */
-.is-focus-mode .reader-block { opacity: 0.35; transition: opacity 0.2s; }
-.is-focus-mode .reader-block.is-active { opacity: 1; }
 
 /* Cloze blank visualization for SR cards */
 .cloze-blank {
   display: inline-block;
   min-width: 3em;
-  border-bottom: 2px solid #6c8cff;
+  border-bottom: 2px solid rgb(var(--c-accent));
   margin: 0 0.15em;
   color: transparent;
 }
@@ -347,7 +344,7 @@ body {
 /* Standard focus ring across all interactive elements */
 *:focus { outline: none; }
 *:focus-visible {
-  outline: 2px solid #6c8cff;
+  outline: 2px solid rgb(var(--c-accent));
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -430,11 +427,11 @@ body {
   .key-modal-enter { animation: none; }
 }
 
-.hl-yellow { background: rgba(214, 184, 93, 0.24); cursor: pointer; }
-.hl-green  { background: rgba(109, 183, 127, 0.24); cursor: pointer; }
-.hl-blue   { background: rgba(111, 163, 214, 0.24); cursor: pointer; }
-.hl-pink   { background: rgba(214, 127, 168, 0.24); cursor: pointer; }
-.hl-purple { background: rgba(160, 121, 214, 0.24); cursor: pointer; }
+.hl-yellow { background: rgb(var(--c-hl-yellow) / 0.24); cursor: pointer; }
+.hl-green  { background: rgb(var(--c-hl-green) / 0.24); cursor: pointer; }
+.hl-blue   { background: rgb(var(--c-hl-blue) / 0.24); cursor: pointer; }
+.hl-pink   { background: rgb(var(--c-hl-pink) / 0.24); cursor: pointer; }
+.hl-purple { background: rgb(var(--c-hl-purple) / 0.24); cursor: pointer; }
 
 /* Active highlight ring (keyboard navigation) */
 span[data-hl].hl-active {

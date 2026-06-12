@@ -362,7 +362,7 @@ export function DiagnosticRunner({ courseSlug, relPath, onSelectEntry }: Props) 
           </div>
           <div className="h-1.5 bg-bg-subtle rounded overflow-hidden">
             <div
-              className="h-full bg-accent transition-all"
+              className="h-full bg-accent transition-[width] duration-150"
               style={{ width: `${total ? (answered / total) * 100 : 0}%` }}
             />
           </div>
@@ -398,7 +398,7 @@ export function DiagnosticRunner({ courseSlug, relPath, onSelectEntry }: Props) 
               ))}
               {doc.exitBar.map((e) => (
                 <div key={e.id} className="text-[12px] text-text-secondary">
-                  <span className="font-mono text-text-muted">{e.id}</span> {e.text}
+                  {e.text}
                 </div>
               ))}
             </div>
@@ -417,6 +417,7 @@ export function DiagnosticRunner({ courseSlug, relPath, onSelectEntry }: Props) 
           <ProbeCard
             key={doc.probes[safeCursor].id}
             probe={doc.probes[safeCursor]}
+            index={safeCursor}
             readOnly={readOnly}
             onChange={(patch) => updateResponse(doc.probes[safeCursor].id, patch)}
             onBlur={() => void flushSave()}
@@ -449,10 +450,11 @@ export function DiagnosticRunner({ courseSlug, relPath, onSelectEntry }: Props) 
         </div>
       ) : (
         <div className="space-y-4">
-          {doc.probes.map((probe) => (
+          {doc.probes.map((probe, index) => (
             <ProbeCard
               key={probe.id}
               probe={probe}
+              index={index}
               readOnly={readOnly}
               onChange={(patch) => updateResponse(probe.id, patch)}
               onBlur={() => void flushSave()}
@@ -570,13 +572,13 @@ function ProbeMiniMap({
             role="tab"
             aria-selected={current}
             aria-label={`Probe ${i + 1}${answered ? " (answered)" : ""}`}
-            title={`${p.id}${answered ? " · answered" : ""}`}
+            title={`Probe ${i + 1}${answered ? " · answered" : ""}`}
             onClick={() => onJump(i)}
             className={`w-6 h-6 rounded text-[10px] tabular-nums inline-flex items-center justify-center border transition-colors ${
               current
                 ? "border-accent text-accent bg-accent/10 font-medium"
                 : answered
-                  ? "border-emerald-500/40 text-emerald-300 bg-emerald-500/10"
+                  ? "border-success/40 text-success bg-success/10"
                   : "border-border text-text-muted bg-bg-subtle hover:text-text-secondary"
             }`}
           >
@@ -605,7 +607,7 @@ function StatusPill({
   const map: Record<DiagnosticDoc["status"], { label: string; cls: string }> = {
     "awaiting-answers": { label: "awaiting answers", cls: "bg-amber-500/15 text-amber-300" },
     "ready-to-grade": { label: "ready to grade", cls: "bg-sky-500/15 text-sky-300" },
-    graded: { label: "graded", cls: "bg-emerald-500/15 text-emerald-300" },
+    graded: { label: "graded", cls: "bg-success/15 text-success" },
   };
   const s = map[status];
   return (
@@ -625,12 +627,12 @@ function GradedSummary({
 }) {
   const r = doc.report!;
   return (
-    <div className="mb-6 border border-emerald-500/30 bg-emerald-500/5 rounded p-4">
+    <div className="mb-6 border border-success/30 bg-success/5 rounded p-4">
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="text-[13px] font-semibold text-text-primary">
           Calibrated result
           {r.levelEstimate && (
-            <span className="ml-2 text-emerald-300">{r.levelEstimate}</span>
+            <span className="ml-2 text-success">{r.levelEstimate}</span>
           )}
         </div>
         {r.reportPath && onSelectEntry && (
@@ -675,11 +677,13 @@ function GradedSummary({
 
 function ProbeCard({
   probe,
+  index,
   readOnly,
   onChange,
   onBlur,
 }: {
   probe: DiagnosticProbe;
+  index?: number;
   readOnly: boolean;
   onChange: (patch: Partial<DiagnosticResponse>) => void;
   onBlur: () => void;
@@ -696,7 +700,9 @@ function ProbeCard({
       } bg-bg-surface`}
     >
       <div className="flex items-center gap-2 mb-2 flex-wrap">
-        <span className="text-[12px] font-semibold text-text-primary">{probe.id}</span>
+        <span className="text-[12px] font-semibold text-text-primary">
+          {typeof index === "number" ? `Probe ${index + 1}` : "Probe"}
+        </span>
         <span className="px-1.5 py-0.5 rounded text-[10px] bg-bg-subtle text-text-secondary">
           {typeLabel}
         </span>
@@ -714,7 +720,7 @@ function ProbeCard({
             {grade.label}
           </span>
         ) : answered ? (
-          <CheckCircle2 size={13} className="text-emerald-400" />
+          <CheckCircle2 size={13} className="text-success" />
         ) : null}
       </div>
 

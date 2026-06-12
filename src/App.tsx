@@ -16,7 +16,7 @@ import { KeyboardCheatsheet } from "./components/KeyboardCheatsheet";
 
 export default function App() {
   const [hasKey, setHasKey] = useState<boolean | null>(null);
-  const { activeSlug, activeCourse, openingCourseSlug, openCourse, closeCourse, refresh } =
+  const { courses, activeSlug, activeCourse, openingCourseSlug, openCourse, closeCourse, refresh } =
     useCourses();
   const { setModels, setPrefs, paletteOpen, setPaletteOpen, setLastSession } = useUI();
   const prefs = useUI((s) => s.prefs);
@@ -27,6 +27,10 @@ export default function App() {
   useCursorAgentBridge();
   useReaderPrefsCssVars();
   useGKeyNav();
+
+  const openingCourseTitle =
+    courses.find((course) => course.manifest.slug === openingCourseSlug)?.manifest.title ??
+    "the selected course";
 
   // Track the most-recent session init so the palette can offer "Reopen last session".
   useEffect(() => {
@@ -58,7 +62,7 @@ export default function App() {
     const root = document.documentElement;
     root.dataset.theme = prefs?.theme ?? "dark";
     const px = prefs?.fontSizePx;
-    if (typeof px === "number" && px >= 11 && px <= 28) {
+    if (typeof px === "number" && px >= 14 && px <= 22) {
       root.style.fontSize = `${px}px`;
     } else {
       root.style.removeProperty("font-size");
@@ -121,7 +125,7 @@ export default function App() {
             <div className="w-[440px] max-w-[92vw] rounded-md border border-border bg-bg-surface p-5">
               <div className="text-[15px] font-semibold text-text-primary">Opening course</div>
               <div className="mt-1 text-[13px] text-text-secondary">
-                Loading course data for <span className="font-mono">{openingCourseSlug}</span>...
+                Loading course data for {openingCourseTitle}…
               </div>
               <div className="mt-4 h-1.5 w-full overflow-hidden rounded bg-bg-subtle">
                 <div className="h-full w-1/2 animate-pulse rounded bg-accent" />

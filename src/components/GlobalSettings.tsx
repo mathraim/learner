@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function GlobalSettings({ open, onClose }: Props) {
-  const { prefs, setPrefs, setModels, pushToast } = useUI();
+  const { prefs, models, setPrefs, setModels, pushToast } = useUI();
   const [draft, setDraft] = useState<AppPrefs | null>(prefs);
   const [apiKey, setApiKey] = useState("");
   const [testStatus, setTestStatus] = useState<string | null>(null);
@@ -21,6 +21,8 @@ export function GlobalSettings({ open, onClose }: Props) {
   }, [open, prefs]);
 
   if (!open || !draft) return null;
+  const defaultModelLabel =
+    models.find((model) => model.id === draft.defaultModel.id)?.label ?? "Default model";
 
   const save = async () => {
     await window.api.app.setPrefs(draft);
@@ -68,7 +70,7 @@ export function GlobalSettings({ open, onClose }: Props) {
 
         <Section title="Default model">
           <div className="border border-border rounded flex items-center bg-bg-subtle h-9 max-w-sm">
-            <div className="px-3 text-[13px] flex-1">{draft.defaultModel.id}</div>
+            <div className="px-3 text-[13px] flex-1">{defaultModelLabel}</div>
             <ModelPicker
               value={draft.defaultModel}
               onChange={(m) => setDraft({ ...draft, defaultModel: m })}
@@ -85,7 +87,7 @@ export function GlobalSettings({ open, onClose }: Props) {
                 size="sm"
                 onClick={() => setDraft({ ...draft, theme: t })}
               >
-                {t}
+                {t[0].toUpperCase() + t.slice(1)}
               </Button>
             ))}
           </div>

@@ -109,7 +109,7 @@ export function CommandPalette({
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-[640px] bg-bg-elevated border border-border rounded-lg shadow-2xl overflow-hidden"
+        className="w-[640px] max-w-[calc(100vw-32px)] bg-bg-elevated border border-border rounded-lg shadow-2xl overflow-hidden"
       >
         <Command label="Command palette" className="text-[13px]">
           <Command.Input
@@ -215,7 +215,7 @@ export function CommandPalette({
                     className="px-3 py-2 rounded data-[selected=true]:bg-bg-subtle data-[selected=true]:text-accent flex items-center justify-between"
                   >
                     <span>Run skill: {s.label}</span>
-                    <span className="text-text-muted text-[11px]">{s.id}</span>
+                    <span className="text-text-muted text-[11px]">Studio assistant</span>
                   </Command.Item>
                 ))}
               </Command.Group>
@@ -234,7 +234,7 @@ export function CommandPalette({
                     className="px-3 py-2 rounded data-[selected=true]:bg-bg-subtle data-[selected=true]:text-accent flex items-center justify-between"
                   >
                     <span>{v.label}</span>
-                    <span className="text-text-muted text-[11px]">/{v.id}</span>
+                    <span className="text-text-muted text-[11px]">Open view</span>
                   </Command.Item>
                 ))}
               </Command.Group>

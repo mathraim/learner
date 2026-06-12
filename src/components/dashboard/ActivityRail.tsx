@@ -269,7 +269,7 @@ export function ActivityRail({ view, setView, onBack, courseTitle }: Props) {
                 >
                   <span
                     className={cn(
-                      "absolute left-0 top-1/2 -translate-y-1/2 w-[2px] rounded-r bg-accent transition-all",
+                      "absolute left-0 top-1/2 -translate-y-1/2 w-[2px] rounded-r bg-accent transition-[height,opacity]",
                       active ? "h-6 opacity-100" : "h-0 opacity-0"
                     )}
                   />

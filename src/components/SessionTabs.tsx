@@ -27,8 +27,6 @@ export function SessionTabs() {
         return (
           <div
             key={s.key}
-            role="tab"
-            aria-selected={isActive}
             className={
               "shrink-0 inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-lg border text-[11.5px] transition-[background-color,border-color,color] " +
               (isActive
@@ -37,7 +35,18 @@ export function SessionTabs() {
             }
           >
             <button
+              role="tab"
+              aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActive(s.key)}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                event.preventDefault();
+                const index = openSessions.findIndex((session) => session.key === s.key);
+                const delta = event.key === "ArrowRight" ? 1 : -1;
+                const next = openSessions[(index + delta + openSessions.length) % openSessions.length];
+                if (next) setActive(next.key);
+              }}
               className="inline-flex min-h-6 items-center gap-1.5 truncate max-w-[170px]"
               title={label}
             >

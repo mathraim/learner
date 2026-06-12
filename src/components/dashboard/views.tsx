@@ -237,9 +237,6 @@ export function OverviewView() {
       } else if (e.key.toLowerCase() === "s" && step.optionalSkip !== false) {
         e.preventDefault();
         void skipStep(step.id);
-      } else if (e.key === "?") {
-        e.preventDefault();
-        setShowHelp((v) => !v);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -360,7 +357,7 @@ function OrchestratorError({
 function AllCaughtUp({ onRefresh }: { onRefresh: () => void }) {
   return (
     <div className="surface-card rounded-2xl p-5 text-center">
-      <CheckCircle2 size={22} className="mx-auto text-emerald-500" />
+      <CheckCircle2 size={22} className="mx-auto text-success" />
       <div className="mt-2 text-[14px] font-semibold">You're all caught up</div>
       <p className="mt-1 text-[12.5px] text-text-muted">
         No step is waiting right now. Start a review, explore a section, or
@@ -396,8 +393,8 @@ function TodayHeader({
     [progress.completedSteps]
   );
   return (
-    <div className="hairline-top h-14 px-6 border-b border-border-subtle flex items-center justify-between bg-bg-surface/85 backdrop-blur sticky top-0 z-10">
-      <div className="flex items-center gap-3 min-w-0">
+    <div className="hairline-top sticky top-0 z-10 flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border-subtle bg-bg-surface/85 px-6 py-2 backdrop-blur">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <div className="text-[14px] font-medium tracking-[-0.02em] truncate text-text-primary">
           {greeting}{name ? `, ${name}` : ""}.
         </div>
@@ -419,11 +416,12 @@ function TodayHeader({
           </span>
         )}
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-4">
         <button
           onClick={onShowHelp}
           className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-[11px] text-text-muted hover:bg-bg-subtle hover:text-text-primary"
-          title="Keyboard shortcuts (?)"
+          title="Today shortcuts"
+          aria-label="Open Today shortcuts"
         >
           <Keyboard size={12} /> ?
         </button>
@@ -431,22 +429,28 @@ function TodayHeader({
           <span className="text-[11px] uppercase tracking-wider text-text-muted">
             Auto-advance
           </span>
-          <span
-            onClick={() => onToggleAutoAdvance(!autoAdvance)}
-            className={`relative inline-block w-8 h-4 rounded-full transition-colors ${
-              autoAdvance ? "bg-accent" : "bg-bg-subtle border border-border"
-            }`}
+          <input
+            type="checkbox"
             role="switch"
-            aria-checked={autoAdvance}
+            checked={autoAdvance}
+            onChange={(event) => onToggleAutoAdvance(event.currentTarget.checked)}
+            className="peer sr-only"
+            aria-label="Auto-advance"
+          />
+          <span
+            aria-hidden="true"
+            className={`relative inline-flex h-4 w-8 items-center rounded-full border transition-[background-color,border-color] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
+              autoAdvance ? "border-accent bg-accent" : "border-border bg-bg-subtle"
+            }`}
           >
             <span
-              className={`absolute top-[1px] w-3 h-3 rounded-full bg-text-primary transition-all ${
-                autoAdvance ? "left-[16px]" : "left-[2px]"
+              className={`ml-[2px] h-3 w-3 rounded-full bg-text-primary transition-transform ${
+                autoAdvance ? "translate-x-4" : "translate-x-0"
               }`}
             />
           </span>
           <span className="text-[11px] text-text-muted w-12">
-            {autoAdvance ? "on" : "off"}
+            {autoAdvance ? "On" : "Off"}
           </span>
         </label>
       </div>
@@ -518,14 +522,16 @@ function BudgetCard({
       new CustomEvent("learner:goto", { detail: { view: "progress" } })
     );
   return (
-    <div className="surface-card flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[12px] text-text-secondary">
-      <Clock size={13} className="text-text-muted" />
-      <span>
-        Today's queue: <span className="text-text-primary">{budget.plannedMinutes} min</span>{" "}
-        vs daily budget{" "}
-        <span className="text-text-primary">{budget.dailyBudgetMinutes} min</span>
-      </span>
-      <div className="flex-1 h-1.5 bg-bg-subtle rounded-full overflow-hidden ml-2">
+    <div className="surface-card flex flex-col items-start gap-3 rounded-2xl px-3.5 py-3 text-[12px] text-text-secondary sm:flex-row sm:items-center">
+      <div className="flex min-w-0 items-center gap-2">
+        <Clock size={13} className="shrink-0 text-text-muted" />
+        <span className="min-w-0">
+          Today's queue: <span className="text-text-primary">{budget.plannedMinutes} min</span>{" "}
+          vs daily budget{" "}
+          <span className="text-text-primary">{budget.dailyBudgetMinutes} min</span>
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-subtle sm:ml-2 sm:flex-1">
         <div
           className={`h-full ${over ? "bg-warning" : "bg-accent"}`}
           style={{ width: `${Math.min(100, pct)}%` }}
@@ -550,6 +556,17 @@ function BudgetCard({
 }
 
 function HelpOverlay({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <div
       onClick={onClose}
@@ -557,9 +574,12 @@ function HelpOverlay({ onClose }: { onClose: () => void }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="today-shortcuts-title"
         className="surface-panel rounded-2xl p-6 w-[420px] max-w-[calc(100vw-32px)]"
       >
-        <div className="text-[14px] font-semibold mb-3">Today shortcuts</div>
+        <div id="today-shortcuts-title" className="text-[14px] font-semibold mb-3">Today shortcuts</div>
         <ul className="space-y-1.5 text-[13px]">
           <li>
             <kbd className="px-1.5 py-0.5 bg-bg-subtle border border-border rounded text-[11px]">
@@ -575,9 +595,9 @@ function HelpOverlay({ onClose }: { onClose: () => void }) {
           </li>
           <li>
             <kbd className="px-1.5 py-0.5 bg-bg-subtle border border-border rounded text-[11px]">
-              ?
+              Esc
             </kbd>{" "}
-            <span className="text-text-secondary">Toggle this help</span>
+            <span className="text-text-secondary">Close this help</span>
           </li>
         </ul>
         <div className="mt-4 text-[11px] text-text-muted">
@@ -587,7 +607,8 @@ function HelpOverlay({ onClose }: { onClose: () => void }) {
         <div className="mt-4 text-right">
           <button
             onClick={onClose}
-            className="text-[12px] text-text-muted hover:text-accent"
+            className="inline-flex min-h-8 items-center rounded-lg px-2 text-[12px] text-text-muted hover:bg-bg-subtle hover:text-accent"
+            aria-label="Close Today shortcuts"
           >
             Close (Esc)
           </button>
@@ -1023,7 +1044,7 @@ function WeekStrip() {
                 <div
                   className={`absolute bottom-0 left-0 right-0 ${
                     d.minutes >= daily ? "bg-success" : "bg-accent"
-                  } transition-all`}
+                  } transition-[height] duration-150`}
                   style={{ height: `${Math.max(2, ratio * 100)}%` }}
                 />
               </div>

@@ -17,6 +17,7 @@ export function StatusBar() {
   const { activeCourse } = useCourses();
   const focusMode = useUI((s) => s.focusMode);
   const setFocusMode = useUI((s) => s.setFocusMode);
+  const models = useUI((s) => s.models);
   const prefs = useUI((s) => s.prefs);
   const setPrefs = useUI((s) => s.setPrefs);
   const confirmRuns = prefs?.confirmRuns !== false;
@@ -64,6 +65,9 @@ export function StatusBar() {
   }, [activeMap, running]);
 
   const runColor = skillColorClasses(running?.skillId);
+  const activeModelLabel = activeCourse
+    ? models.find((model) => model.id === activeCourse.defaultModel.id)?.label ?? "Default model"
+    : null;
 
   return (
     <div className="hairline-top h-8 border-t border-border-subtle bg-bg-surface/85 flex items-center px-3 text-[11px] text-text-muted gap-3">
@@ -143,9 +147,9 @@ export function StatusBar() {
       >
         <Focus size={11} /> {focusMode ? "Focus on" : "Focus"}
       </button>
-      {activeCourse && (
-        <span className="rounded-md border border-border-subtle bg-bg-subtle/70 px-1.5 py-0.5 font-mono tabular" title="Default model for this course">
-          {activeCourse.defaultModel.id}
+      {activeModelLabel && (
+        <span className="rounded-md border border-border-subtle bg-bg-subtle/70 px-1.5 py-0.5" title="Default model for this course">
+          {activeModelLabel}
         </span>
       )}
     </div>
